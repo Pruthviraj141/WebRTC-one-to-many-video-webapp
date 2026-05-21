@@ -1,25 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Consumer</title>
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.5/dist/full.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
 </head>
 
-<body>
+<body class="bg-base-200 text-base-content">
+  <div class="min-h-screen flex flex-col items-center p-6">
+    <header class="w-full max-w-4xl">
+      <nav class="navbar bg-base-100 rounded-box shadow-md">
+        <div class="flex-1">
+          <a class="btn btn-ghost normal-case text-xl">Live Consumer</a>
+        </div>
+        <div class="flex-none">
+          <span class="badge">Viewer</span>
+        </div>
+      </nav>
+    </header>
 
-  <h1>Consumer</h1>
+    <main class="w-full max-w-4xl mt-6">
+      <div class="card bg-base-100 shadow-xl p-4">
+        <div class="card-body">
+          <h2 class="card-title">Live Stream</h2>
+          <p class="opacity-70">Watch the broadcaster in real time.</p>
+          <div class="mt-4 flex justify-center">
+            <video id="video" class="rounded-lg border-4 border-base-content/20 shadow-lg w-full max-w-3xl" autoplay playsinline controls></video>
+          </div>
+        </div>
+      </div>
+    </main>
 
-  <video
-    id="video"
-    autoplay
-    playsinline
-    controls
-  ></video>
+    <footer class="w-full max-w-4xl mt-6 text-sm text-center opacity-60">
+      <p>Made with daisyUI + Tailwind</p>
+    </footer>
+  </div>
 
   <script src="consumer.js"></script>
-
 </body>
 </html>

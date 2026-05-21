@@ -1,4 +1,6 @@
 const video = document.getElementById("video");
+let currentStream = null;
+let currentPeer = null;
 
 async function startBroadcast() {
 
@@ -21,9 +23,11 @@ async function startBroadcast() {
     });
 
     stream.getTracks().forEach((track) => {
-
       peer.addTrack(track, stream);
     });
+
+    currentStream = stream;
+    currentPeer = peer;
 
     peer.onconnectionstatechange = () => {
 
@@ -92,4 +96,33 @@ async function startBroadcast() {
   }
 }
 
-startBroadcast();
+function stopBroadcast() {
+  if (currentStream) {
+    currentStream.getTracks().forEach(t => t.stop());
+    currentStream = null;
+  }
+  if (currentPeer) {
+    try { currentPeer.close(); } catch (e) {}
+    currentPeer = null;
+  }
+  video.srcObject = null;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const startBtn = document.getElementById('startBtn');
+  const stopBtn = document.getElementById('stopBtn');
+
+  if (startBtn) startBtn.addEventListener('click', async () => {
+    startBtn.setAttribute('disabled', '');
+    startBtn.classList.add('btn-disabled');
+    await startBroadcast();
+    if (stopBtn) stopBtn.removeAttribute('disabled');
+  });
+
+  if (stopBtn) stopBtn.addEventListener('click', () => {
+    stopBroadcast();
+    stopBtn.setAttribute('disabled', '');
+    stopBtn.classList.add('btn-disabled');
+    if (startBtn) { startBtn.removeAttribute('disabled'); startBtn.classList.remove('btn-disabled'); }
+  });
+});

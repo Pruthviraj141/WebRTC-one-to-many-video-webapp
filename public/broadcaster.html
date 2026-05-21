@@ -1,25 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Broadcaster</title>
-
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- daisyUI (prebuilt) -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.5/dist/full.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
 </head>
 
-<body>
+<body class="bg-base-200 text-base-content">
+  <div class="min-h-screen flex flex-col items-center p-6">
+    <header class="w-full max-w-4xl">
+      <nav class="navbar bg-base-100 rounded-box shadow-md">
+        <div class="flex-1">
+          <a class="btn btn-ghost normal-case text-xl">Live Broadcaster</a>
+        </div>
+        <div class="flex-none">
+          <button id="startBtn" class="btn btn-primary mr-2">Start</button>
+          <button id="stopBtn" class="btn btn-outline" disabled>Stop</button>
+        </div>
+      </nav>
+    </header>
 
-  <h1>Broadcaster</h1>
+    <main class="w-full max-w-4xl mt-6">
+      <div class="card bg-base-100 shadow-xl p-4">
+        <div class="card-body">
+          <h2 class="card-title">Your Camera</h2>
+          <p class="opacity-70">This stream is broadcast to connected consumers.</p>
+          <div class="mt-4 flex justify-center">
+            <video id="video" class="rounded-lg border-4 border-base-content/20 shadow-lg w-full max-w-3xl" autoplay playsinline muted></video>
+          </div>
+        </div>
+      </div>
+    </main>
 
-  <video
-    id="video"
-    autoplay
-    playsinline
-    muted
-  ></video>
+    <footer class="w-full max-w-4xl mt-6 text-sm text-center opacity-60">
+      <p>Open the consumer page to watch the broadcast.</p>
+    </footer>
+  </div>
 
   <script src="broadcaster.js"></script>
-
 </body>
 </html>

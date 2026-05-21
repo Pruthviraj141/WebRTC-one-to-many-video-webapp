@@ -1,21 +1,15 @@
+/* Minimal overrides; Tailwind + daisyUI provide the bulk of styling */
 body {
-
-  background: #111;
-
-  color: white;
-
-  font-family: Arial;
-
-  text-align: center;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
 }
 
 video {
+  max-width: 100%;
+  height: auto;
+  background: #000;
+}
 
-  width: 700px;
-
-  margin-top: 20px;
-
-  border-radius: 10px;
-
-  border: 4px solid white;
+/* make buttons in broadcaster visible when JS wires them */
+#startBtn, #stopBtn {
+  min-width: 96px;
 }
